@@ -13,12 +13,11 @@ def book_appointment(request):
     else:
         form = AppointmentForm()
     return render(request, 'scheduler/book.html', {'form': form})
-
-def success(request):
+    def success(request):
     return render(request, 'scheduler/success.html')
-    @login_required
-def appointment_list(request):
 
+@login_required
 def appointment_list(request):
     appointments = Appointment.objects.all().order_by('date', 'time')
     return render(request, 'scheduler/list.html', {'appointments': appointments})
+
