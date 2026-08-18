@@ -1,4 +1,6 @@
 from django.shortcuts import render, redirect
+
+from django.contrib.auth.decorators import login_required
 from .forms import AppointmentForm
 from .models import Appointment
 
@@ -14,6 +16,8 @@ def book_appointment(request):
 
 def success(request):
     return render(request, 'scheduler/success.html')
+    @login_required
+def appointment_list(request):
 
 def appointment_list(request):
     appointments = Appointment.objects.all().order_by('date', 'time')
